@@ -8,7 +8,7 @@ import truststore
 truststore.inject_into_ssl()
 
 # --- Configuration & TMDB Setup ---
-st.set_page_config(page_title="Team vs. Team Hangman", page_icon="🏆", layout="centered")
+st.set_page_config(page_title="Hangman", page_icon="💀", layout="centered")
 
 TMDB_API_KEY = st.secrets["TMDB_API_KEY"] if "TMDB_API_KEY" in st.secrets else os.environ.get("TMDB_API_KEY")
 TMDB_BASE_URL = "https://api.themoviedb.org/3"
@@ -175,7 +175,7 @@ with st.sidebar:
         st.rerun()
 
 # --- Top Scoreboard ---
-st.title("🏆 2-Player Hangman")
+st.title("💀 2-Player Hangman")
 
 t1, t2 = st.session_state.team_names
 active_team = st.session_state.team_names[st.session_state.current_turn]
