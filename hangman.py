@@ -262,16 +262,24 @@ with col2:
                 new_round(category=next_cat)
             st.rerun()
 
-# --- On-Screen Keyboard ---
+# --- Keyboard Input ---
 st.divider()
 if not (won or lost):
-    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    cols = st.columns(9)
-    for idx, letter in enumerate(alphabet):
-        with cols[idx % 9]:
-            disabled = letter in st.session_state.guessed
-            if st.button(letter, key=letter, disabled=disabled, use_container_width=True):
+    with st.form(key="keyboard_form", clear_on_submit=True):
+        guess_input = st.text_input("Type a letter and press Enter", max_chars=1)
+        submitted = st.form_submit_button("Guess")
+
+        if submitted and guess_input:
+            letter = guess_input.strip().upper()
+            if not letter.isalpha():
+                st.warning("Please enter a letter (A-Z).")
+            elif letter in st.session_state.guessed:
+                st.toast(f"'{letter}' was already guessed!", icon="⚠️")
+            else:
                 st.session_state.guessed.add(letter)
                 if letter not in st.session_state.word:
                     st.session_state.wrong_guesses += 1
                 st.rerun()
+
+    if st.session_state.guessed:
+        st.write("**Guessed:**", ", ".join(sorted(st.session_state.guessed)))
